@@ -1,0 +1,73 @@
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+% ---- style ----
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+\usepackage[scale=0.86,top=1.2cm,bottom=1.2cm]{geometry}
+% 3.3cm keeps "Mon YYYY -- Mon YYYY" on one line; narrower wraps the dates and splits them in the ATS text layer
+\setlength{\hintscolumnwidth}{3.5cm}
+\setlength{\footskip}{0pt}
+\nopagenumbers{}
+
+% tighter lists / spacing
+\usepackage[default]{lato}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,parsep=0pt,topsep=2pt}
+\renewcommand{\listitemsymbol}{\textbullet}
+
+% ---- personal data ----
+\name{Akhil}{Chouhan}
+\title{Engineering Manager, Hands-On Tech Lead, Agentic AI Engineering}
+\address{Bengaluru, India (relocating, open to remote)}{}
+\phone[mobile]{+91~8982877360}
+\email{akhiljns@gmail.com}
+\social[linkedin]{akhiljns}
+\social[github]{akhiljns}
+
+\begin{document}
+\makecvtitle
+\vspace{-1.2em}
+
+\vspace{0.3em}
+\section{Experience}
+\cventry{Nov 2025 - Present}{Tech Lead (Acting Manager)}{POP}{Bengaluru}{}{%
+\begin{itemize}
+\item Lead the growth engineering pod with 5 direct reports: architecture decisions, hiring and performance reviews, building backend systems in Golang and Python.
+\item Architected an org-wide agentic AI platform for first-level Root Cause Analysis, monitoring and alerting; cut LLM token costs 10x with weighted graphs and Graphify for cross-repository context resolution.
+\item Built the offer engine for the marketplace.
+\end{itemize}}
+\cventry{Feb 2024 - Oct 2025}{Tech Lead}{Cars24}{Bengaluru}{}{%
+\begin{itemize}
+\item Led a 9-member tech team with end-to-end ownership of credit workflows, underwriting logic and system reliability.
+\item Architected the Credit Underwriting System for the Loan Origination Platform, scaling daily volume from 100 to 1,000+ applications.
+\item Designed and deployed a secure AAA system on Kubernetes with FusionAuth and Cerbos for the entire org, enabling role-based access at scale.
+\end{itemize}}
+\cventry{Jan 2023 - Jan 2024}{Senior Software Engineer}{FinBox}{Bengaluru}{}{%
+\begin{itemize}
+\item Deployed a ClickHouse cluster on Kubernetes for real-time analytics for 10+ credit clients, reducing query latency by 95\%.
+\item Automated 100\% of release pipelines with GitHub Actions, cutting deployment times by 60\%.
+\end{itemize}}
+\cventry{Jun 2021 - Dec 2022}{Software Engineer}{PayU Payments}{Remote}{}{%
+\begin{itemize}
+\item Built a Reconciliation Engine from scratch processing 1M+ daily transactions.
+\item Integrated 5+ banks with a Circuit Breaker + Dynamic Routing system handling 500 TPS, reducing downtime impact by 90\%.
+\end{itemize}}
+\cventry{May 2019 - Jun 2021}{Senior Full-Stack Software Engineer}{Accolite Digital (Morgan Stanley)}{Mumbai}{}{%
+\begin{itemize}
+\item Developed an Exception Handling Platform and a Trade Confirmation System used daily by 100+ internal users.
+\end{itemize}}
+
+\section{Projects}
+\cvitem{Agentic Skills}{\textbf{claude-skills} (\href{https://github.com/akhiljns/claude-skills}{github.com/akhiljns/claude-skills}) -- open-source skills that save tokens and build repo knowledge graphs for an agentic development lifecycle with Claude Code and Codex.}
+
+\section{Skills}
+\cvitem{Languages}{Golang, Java, TypeScript, Python, SQL}
+\cvitem{Practices}{System design, microservices, hiring and team leadership, 2 years managing remote teams, Agile SDLC, AI-assisted development (Claude Code, Codex)}
+\cvitem{Tools}{AWS, Kubernetes, Docker, CI/CD (GitHub Actions, Jenkins), Kafka, Elasticsearch, Prometheus, Grafana}
+\cvitem{Databases}{PostgreSQL, MySQL, ClickHouse, Redis, DynamoDB, Scylla}
+
+\section{Education}
+\cventry{2015 - 2019}{B.E. in Computer Science}{Visvesvaraya Technological University (PESIT South Campus)}{Bengaluru}{GPA 7.50/10}{}
+
+\end{document}

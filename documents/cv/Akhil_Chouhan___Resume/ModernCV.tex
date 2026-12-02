@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+% ---- style ----
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+\usepackage[scale=0.84,top=1.8cm,bottom=1.8cm]{geometry}
+\setlength{\hintscolumnwidth}{3.5cm}
+\setlength{\footskip}{0pt}
+\nopagenumbers{}
+
+% tighter lists / spacing
+\usepackage[default]{lato}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\setlist[itemize]{label=\textbullet,leftmargin=1.1em,itemsep=2pt,parsep=0pt,topsep=2pt}
+\renewcommand{\listitemsymbol}{\textbullet}
+
+% ---- personal data ----
+\name{Akhil}{Chouhan}
+\title{Tech Lead / Engineering Manager}
+\address{Bengaluru, India}{}
+\phone[mobile]{+91~8982877360}
+\email{akhiljns@gmail.com}
+\extrainfo{\faLinkedin~\href{https://www.linkedin.com/in/akhiljns}{linkedin.com/in/akhiljns}\\\faGithub~\href{https://github.com/akhiljns}{github.com/akhiljns}}
+
+\begin{document}
+\makecvtitle
+\vspace{-1.2em}
+
+\section{Professional Summary}
+\cvitem{}{Tech Lead and Engineering Manager with 7.5+ years of experience as a Senior Software Engineer, building scalable backend systems, microservices and payments and lending platforms. Skilled in Golang, Java, Python, Kafka, Kubernetes and AWS.}
+
+\section{Skills}
+\cvitem{Proficient}{Java, Golang, TypeScript, SQL, HTML/CSS, Data Structures \& Algorithms, Agile SDLC}
+\cvitem{Experienced}{Python, Shell scripting, OAuth2}
+\cvitem{Familiar}{JavaScript, C/C++}
+\cvitem{Frameworks}{Spring/Spring Boot, Microservices, Hibernate/JPA, Angular 2+}
+\cvitem{Tools}{AWS, Kubernetes, Docker, CI/CD, Jenkins, Git, GitHub Actions, Kafka, Zookeeper, Elasticsearch, Logstash, Prometheus, Grafana, FusionAuth, Cerbos}
+\cvitem{Databases}{PostgreSQL, ClickHouse, MySQL, Scylla, Redis, DynamoDB}
+\cvitem{Leadership}{Team leadership, hiring, performance reviews, 2 years managing remote teams, system design}
+\cvitem{AI tooling}{Claude Code, Codex, Graphify, agentic workflows, LLM cost optimization}
+
+\section{Experience}
+\cventry{Nov 2025 - Present}{Tech Lead (Acting Manager)}{POP}{Bengaluru}{}{%
+\begin{itemize}
+\item Led the growth engineering pod (5 direct reports), driving architecture and scalable backend systems in Golang, Python and agentic solutions.
+\item Hired engineers and ran performance reviews for the team.
+\item Built the offer engine for the marketplace.
+\item Architected an org-wide Agentic AI platform for automated first-level Root Cause Analysis, monitoring and alerting; cut LLM token costs 10x using weighted graphs and Graphify for cross-repository context resolution.
+\item Enabled a no-code agentic development lifecycle across the org's repositories.
+\end{itemize}}
+\cventry{Feb 2024 - Oct 2025}{Tech Lead}{Cars24}{Bengaluru}{}{%
+\begin{itemize}
+\item Architected the Credit Underwriting System for the Loan Origination Platform, scaling daily volume from 100 to 1,000+ applications.
+\item Led a 9-member tech team with end-to-end ownership of credit workflows, underwriting logic and system reliability.
+\item Designed and deployed a secure AAA system on Kubernetes using FusionAuth and Cerbos for the entire org, enabling role-based access at scale.
+\end{itemize}}
+\cventry{Jan 2023 - Jan 2024}{Senior Software Engineer}{FinBox}{Bengaluru}{}{%
+\begin{itemize}
+\item Deployed a ClickHouse cluster on Kubernetes for real-time analytics for 10+ credit clients, reducing query latency by 95\%.
+\item Designed a client-level credit policy monitoring system giving visibility into rule triggers across partners.
+\item Automated 100\% of release pipelines with GitHub Actions, cutting deployment times by 60\%.
+\end{itemize}}
+\cventry{Jun 2021 - Dec 2022}{Software Engineer}{PayU Payments}{Remote}{}{%
+\begin{itemize}
+\item Built a high-performance Reconciliation Engine from scratch, processing 1M+ daily transactions.
+\item Integrated 5+ banks with a Circuit Breaker + Dynamic Routing system handling 500 TPS, reducing downtime impact by 90\%.
+\item Added Elasticsearch + Logstash to dashboard transaction search, about 70\% faster queries.
+\end{itemize}}
+\cventry{May 2019 - Jun 2021}{Senior Full-Stack Software Engineer}{Accolite Digital (Morgan Stanley)}{Mumbai}{}{%
+\begin{itemize}
+\item Developed an Exception Handling Platform and a Trade Confirmation System used daily by 100+ internal users to triage trade documentation.
+\end{itemize}}
+
+\section{Projects}
+\cvitem{Agentic Skills}{\href{https://github.com/akhiljns/claude-skills}{\textbf{claude-skills}} -- skills that save tokens and build better repo knowledge graphs for a no-code, complete agentic development lifecycle with Claude and Codex.}
+\cvitem{P2P Power}{\href{https://github.com/akhiljns/p2p-power}{\textbf{Peer-to-peer power trading}} (Python, Flask, HTML/CSS) -- simulated decentralized power trading on a grid, securely logging and validating energy transactions on a blockchain with a custom cryptocurrency.}
+
+\section{Education}
+\cventry{2015 - 2019}{B.E. in Computer Science}{Visvesvaraya Technological University (PESIT South Campus)}{Bengaluru}{GPA 7.50/10}{}
+
+\end{document}

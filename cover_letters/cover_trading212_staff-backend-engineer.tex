@@ -1,0 +1,40 @@
+\documentclass[]{cover}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\rfoot{Page \thepage \hspace{0pt}}
+\thispagestyle{empty}
+\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+
+\namesection{}{\Huge{Akhil Chouhan}}{  \href{mailto:akhiljns@gmail.com}{akhiljns@gmail.com} | +91 8982877360 |  \urlstyle{same}\href{https://www.linkedin.com/in/akhiljns}{LinkedIn} | \href{https://github.com/akhiljns}{GitHub}
+}
+
+\currentdate{\today}
+\lettercontent{Dear Trading 212 Hiring Team,}
+
+\lettercontent{I am applying for the Staff Backend Engineer role. I have spent 7+ years building backend systems where money and credit decisions move through many services at once: payment reconciliation and bank routing at PayU, credit underwriting and org-wide access control at Cars24. Your role pairs hands-on engineering with technical direction across teams, and my last two roles have combined both.}
+
+\lettercontent{Here is how my experience maps to what the role covers:}
+
+{\raggedright\fontspec[Path = OpenFonts/fonts/raleway/, BoldFont = Raleway-Bold]{Raleway-Medium}\fontsize{11pt}{13pt}\selectfont
+\begin{itemize}
+    \item \textbf{Data integrity at scale:} I built a reconciliation engine from scratch at PayU that processes 1M+ transactions a day, where every transaction has to match across banks and internal records.
+    \item \textbf{Failure handling:} I integrated 5+ banks behind a circuit breaker and dynamic routing layer handling 500 TPS, which reduced downtime impact by 90\%.
+    \item \textbf{Performance and operability:} I ran a ClickHouse cluster on Kubernetes that cut analytics query latency by 95\% for 10+ credit clients, and I added Elasticsearch and Logstash to dashboard search for roughly 70\% faster queries.
+    \item \textbf{Cross-team technical impact:} I designed the authentication and authorization system on Kubernetes (FusionAuth and Cerbos) for the whole of Cars24, and I architected an org-wide agentic platform for first-level root cause analysis that cut LLM token costs 10x.
+\end{itemize}\par}
+\vspace{6pt}
+
+\lettercontent{My strongest languages are Java and Golang, with Spring Boot, Kafka and PostgreSQL used in production, which matches the core of the stack in your posting. I have less production time in Node.js, though I know TypeScript well. I have led a 9-member team and run performance reviews, and I would use that experience to improve code reviews and share design judgement across teams rather than to manage people.}
+
+\lettercontent{I am based in Bengaluru, India, and would need visa sponsorship to work in London, so I would like to understand early whether that is possible. I would welcome a conversation about the problems your teams are working on.}
+
+\begin{flushright}
+\closing{Kind regards,}
+
+\signature{Akhil Chouhan}
+\end{flushright}
+\end{document}

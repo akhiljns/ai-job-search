@@ -1,0 +1,40 @@
+\documentclass[]{cover}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\rfoot{Page \thepage \hspace{0pt}}
+\thispagestyle{empty}
+\renewcommand{\headrulewidth}{0pt}
+\begin{document}
+
+\namesection{}{\Huge{Akhil Chouhan}}{  \href{mailto:akhiljns@gmail.com}{akhiljns@gmail.com} | +91 8982877360 |  \urlstyle{same}\href{https://www.linkedin.com/in/akhiljns}{LinkedIn} | \href{https://github.com/akhiljns}{GitHub}
+}
+
+\currentdate{\today}
+\lettercontent{Dear Monzo Hiring Team,}
+
+\lettercontent{I am applying for the Staff Backend Engineer role. For 7+ years I have built backends for payments and lending products, and I have led the technical direction of a team of nine engineers. The role lists Go, Kafka and Kubernetes, which I use, and I would like to apply that experience to a bank that more than 16 million personal and business customers use.}
+
+\lettercontent{Here is the experience I would bring to a squad:}
+
+{\raggedright\fontspec[Path = OpenFonts/fonts/raleway/, BoldFont = Raleway-Bold]{Raleway-Medium}\fontsize{11pt}{13pt}\selectfont
+\begin{itemize}
+    \item \textbf{Resilient payment systems:} At PayU I built a reconciliation engine from scratch for 1M+ daily transactions and a circuit breaker with dynamic routing across 5+ banks at 500 TPS, which cut downtime impact by 90\%.
+    \item \textbf{Cross-team technical leadership:} At Cars24 I architected the Credit Underwriting System, which grew from 100 to 1,000+ applications a day, and designed an org-wide access-control system on Kubernetes (FusionAuth and Cerbos) used by the whole company.
+    \item \textbf{Data at scale:} At FinBox I ran a ClickHouse cluster on Kubernetes serving 10+ credit clients and cut query latency by 95\%, and I have worked with Scylla, a Cassandra-compatible store.
+    \item \textbf{Product and AI:} At POP I built the marketplace offer engine and an org-wide agentic platform for first-level root cause analysis that cut LLM token costs 10x. I work with Claude Code and Codex.
+\end{itemize}\par}
+\vspace{6pt}
+
+\lettercontent{I want to be clear about the gaps. I have not run Cassandra or Envoy in production, and my last two roles combined technical leadership with managing people, so I would be proving staff-level scope in a larger engineering organisation than I have worked in.}
+
+\lettercontent{I am based in Bengaluru, India, and the posting says Monzo can sponsor visas and help with relocation to the UK, which is the route I am looking for. I would welcome the chance to talk through the system design round and what a first project in a squad would look like.}
+
+\begin{flushright}
+\closing{Kind regards,}
+
+\signature{Akhil Chouhan}
+\end{flushright}
+\end{document}
