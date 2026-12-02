@@ -23,7 +23,7 @@ framework_version: 1.2.0
 Otherwise give your permit and your answer to "Will you now or in the future require visa sponsorship?",
 for example "United Kingdom: Graduate visa until 2027-06, requires sponsorship". Read by the Eligibility
 Gate in 04-job-evaluation.md; /setup asks. -->
-- **Work authorization:** [YOUR_WORK_AUTHORIZATION]
+- **Work authorization:** Germany: Indian citizen, no right to work, requires sponsorship; Thailand: Indian citizen, no right to work, requires sponsorship; all other countries: Indian citizen, no right to work, requires sponsorship
 
 ### Languages
 
