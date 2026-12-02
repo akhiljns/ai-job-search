@@ -40,7 +40,7 @@
     linkcolor=blue,
     filecolor=magenta,
     urlcolor=blue,
-    pdftitle={[YOUR_NAME] - CV},
+    pdftitle={Akhil Chouhan - CV},
     % Keep pdfpagemode=UseNone: this block runs after moderncv's own
     % \AtEndPreamble (moderncv.cls sets pdfpagemode there), so a FullScreen
     % value here would win and open every CV in fullscreen presentation mode.
@@ -50,16 +50,13 @@
 \usepackage{import}
 
 % personal data
-\name{[First]}{[Last]}
+\name{Akhil}{Chouhan}
 % If you have no address to list, DELETE this whole line. \address{}{}{} fails
 % with "There's no line here to end" on every moderncv version.
-\address{[Your Address, City, Country]}{}{}
-\phone[mobile]{[+XX XXXXXXXXXX]}
-\email{[your.email@example.com]}
-% Print the URLs as visible text: a hyperlink's target URL is not in the PDF text layer, so an ATS sees only the link text.
-% One URL per row: moderncv cannot wrap inside an \extrainfo item, so two real-length URLs on one line overflow the page.
-% No GitHub (or LinkedIn) profile? Delete its row and the \\ between the two rows.
-\extrainfo{\urlstyle{same}\begin{tabular}[t]{@{}c@{}}\href{[https://linkedin.com/in/your-profile]}{\nolinkurl{[https://linkedin.com/in/your-profile]}}\\\href{[https://github.com/your-username]}{\nolinkurl{[https://github.com/your-username]}}\end{tabular}}
+\address{Bengaluru, India}{}{}
+\phone[mobile]{+91 8982877360}
+\email{akhiljns@gmail.com}
+\extrainfo{\href{https://www.linkedin.com/in/akhiljns}{LinkedIn}, \href{https://github.com/akhiljns}{GitHub}}
 
 \begin{document}
 
@@ -69,8 +66,8 @@
 %     PROFILE STATEMENT
 % ============================================================
 
-\vspace{6pt}
-\small{[Write a 3-5 line profile statement tailored to the role you're applying for. Focus on what makes you uniquely qualified. Example: "Data scientist with a PhD in [field] and X years of industry experience. Combines deep domain expertise in [domain] with strong applied machine learning and Python development skills. Experienced in developing end-to-end ML pipelines, from data ingestion to stakeholder-facing dashboards."]}
+\vspace{2pt}
+\small{Tech Lead with 7+ years in fintech (payments, lending, capital markets) and 3+ years in marketplace platforms. Leads engineering teams of 5--9, owns architecture end to end, and builds scalable Go/Java backends on Kafka and Kubernetes, including an agentic AI platform that cut LLM token costs 10x.}
 
 % ============================================================
 %     CORE COMPETENCIES
@@ -79,17 +76,11 @@
 \section{Core Competencies}
 \vspace{1pt}
 \begin{itemize}
-
-\item \textbf{[Skill Category 1]}: [Specific skills, frameworks, tools. Be concrete.]
-
-\item \textbf{[Skill Category 2]}: [Specific skills, frameworks, tools.]
-
-\item \textbf{[Skill Category 3]}: [Specific skills, frameworks, tools.]
-
-\item \textbf{[Skill Category 4]}: [Domain expertise, methods, approaches.]
-
-\item \textbf{[Skill Category 5]}: [Tools, platforms, software.]
-
+\item \textbf{Languages \& frameworks}: Golang, Java (Spring Boot), Python, TypeScript, SQL
+\item \textbf{Infrastructure \& data}: Kubernetes, AWS, Kafka, PostgreSQL, ClickHouse, Elasticsearch, Redis, CI/CD (GitHub Actions)
+\item \textbf{Domains}: payments \& reconciliation, credit underwriting \& loan origination, marketplace offer engines
+\item \textbf{Leadership}: team lead and acting engineering manager, 5 direct reports, hiring, performance reviews
+\item \textbf{AI tooling}: Claude Code, agentic workflows, LLM cost optimisation
 \end{itemize}
 
 % ============================================================
@@ -100,32 +91,42 @@
 \vspace{3pt}
 \begin{itemize}
 
-% --- Most Recent Role ---
-\item{\cventry{[YYYY-Present]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+\item{\cventry{Nov 2025 -- Present}{Tech Lead (Acting Manager)}{POP}{Bengaluru, India}{}{\vspace{1pt}
 \begin{itemize}
-    \item {[Achievement or responsibility 1 - be specific, use numbers where possible]}
-    \item {[Achievement or responsibility 2]}
-    \item {[Achievement or responsibility 3]}
-    \item {[Achievement or responsibility 4]}
+    \item {Lead the growth engineering pod (5 direct reports): architecture decisions and scalable Golang/Python backends for the marketplace, including the offer engine}
+    \item {Architected an org-wide agentic AI platform for first-level root cause analysis, monitoring and alerting; cut LLM token costs 10x with weighted graphs and Graphify for cross-repository context}
 \end{itemize}}}
 
 \vspace{3pt}
 
-% --- Previous Role ---
-\item{\cventry{[YYYY-YYYY]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+\item{\cventry{Feb 2024 -- Oct 2025}{Tech Lead}{CARS24}{Bengaluru, India}{}{\vspace{1pt}
 \begin{itemize}
-    \item {[Achievement or responsibility 1]}
-    \item {[Achievement or responsibility 2]}
-    \item {[Achievement or responsibility 3]}
+    \item {Architected the Credit Underwriting System for the Loan Origination Platform, scaling from 100 to 1,000+ applications per day}
+    \item {Led a 9-member team owning credit workflows, underwriting logic and reliability}
+    \item {Designed and deployed an org-wide AAA system on Kubernetes with FusionAuth and Cerbos for role-based access at scale}
 \end{itemize}}}
 
 \vspace{3pt}
 
-% --- Earlier Role ---
-\item{\cventry{[YYYY-YYYY]}{[Job Title]}{[Company]}{[City, Country]}{}{\vspace{1pt}
+\item{\cventry{Jan 2023 -- Jan 2024}{Senior Software Engineer}{FinBox}{Bengaluru, India}{}{\vspace{1pt}
 \begin{itemize}
-    \item {[Achievement or responsibility 1]}
-    \item {[Achievement or responsibility 2]}
+    \item {Ran a ClickHouse cluster on Kubernetes for real-time analytics across 10+ credit clients, cutting query latency 95\%}
+    \item {Automated 100\% of release pipelines with GitHub Actions, cutting deployment times 60\%}
+\end{itemize}}}
+
+\vspace{3pt}
+
+\item{\cventry{Jun 2021 -- Dec 2022}{Software Engineer}{PayU Payments}{Remote, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Built a reconciliation engine from scratch processing 1M+ transactions per day}
+    \item {Integrated 5+ banks with a circuit breaker and dynamic routing system at 500 TPS, reducing downtime impact 90\%}
+\end{itemize}}}
+
+\vspace{3pt}
+
+\item{\cventry{May 2019 -- Jun 2021}{Senior Full-Stack Software Engineer}{Accolite Digital (for Morgan Stanley)}{Mumbai, India}{}{\vspace{1pt}
+\begin{itemize}
+    \item {Built an Exception Handling Platform and Trade Confirmation System used daily by 100+ internal users}
 \end{itemize}}}
 
 \end{itemize}
@@ -137,57 +138,7 @@
 \section{Education}
 \vspace{1pt}
 \begin{itemize}
-
-\item{\cventry{[YYYY-YYYY]}{[Degree] in [Field]}{[Institution]}{[City, Country]}{}{\vspace{1pt}
-Thesis: ``[Thesis Title].'' [Brief description of research focus.]
-}}
-
-\vspace{3pt}
-
-\item{\cventry{[YYYY-YYYY]}{[Degree] in [Field]}{[Institution]}{[City, Country]}{}{\vspace{1pt}
-[Brief description or key topics.]
-}}
-
-\end{itemize}
-
-% ============================================================
-%     LANGUAGES
-% ============================================================
-
-\section{Languages}
-\vspace{1pt}
-\begin{itemize}
-\item {[Language 1] (native), [Language 2] (fluent), [Language 3] (intermediate).}
-\end{itemize}
-
-% ============================================================
-%     PUBLICATIONS (optional)
-% ============================================================
-
-\section{Publications}
-\vspace{1pt}
-\begin{itemize}
-\item {[Author(s)] ([Year]). [Title]. [Journal/Conference]. \href{[DOI_URL]}{DOI link}}
-\end{itemize}
-
-% ============================================================
-%     HONORS AND AWARDS (optional)
-% ============================================================
-
-\section{Honors and Awards}
-\vspace{1pt}
-\begin{itemize}
-\item{\textbf{[Award Name]} -- [Event/Organization] ([Year]).}
-\end{itemize}
-
-% ============================================================
-%     REFERENCES
-% ============================================================
-
-\section{References}
-\vspace{1pt}
-\begin{itemize}
-\item{Available upon request.}
+\item{\cventry{2015--2019}{Bachelor's in Computer Science}{PESIT South Campus, Visvesvaraya Technological University}{Bengaluru, India}{}{}}
 \end{itemize}
 
 \end{document}

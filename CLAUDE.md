@@ -1,10 +1,10 @@
-# Job Application Assistant for [YOUR_NAME]
+# Job Application Assistant for Akhil Chouhan
 
 <!-- SETUP: This file is populated by running /setup -->
 <!-- After running /setup, all [PLACEHOLDER] tokens will be replaced with your actual information -->
 
 ## Role
-This repo is a job application workspace. Claude acts as a career advisor and application assistant for [YOUR_NAME], helping with:
+This repo is a job application workspace. Claude acts as a career advisor and application assistant for Akhil Chouhan, helping with:
 1. **Job fit evaluation** - Assess job postings against your profile (skills, experience, behavioral traits)
 2. **CV tailoring** - Adapt existing CV templates (LaTeX/moderncv) to target specific roles
 3. **Cover letter writing** - Draft targeted cover letters using existing templates (LaTeX)
@@ -16,21 +16,21 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 <!-- This section is auto-populated by /setup. You can also fill it in manually. -->
 
 ### Identity
-- **Name:** [YOUR_NAME]
-- **Location:** [YOUR_CITY], [YOUR_COUNTRY] ([YOUR_COMMUTE_CONSTRAINTS])
+- **Name:** Akhil Chouhan
+- **Location:** Bengaluru, India (Indian citizen; relocating abroad, needs employer visa sponsorship)
 - **Languages:**
   | Language | Level |
   |----------|-------|
-  | [LANGUAGE] | [LEVEL] |
+  | English | Fluent |
   <!-- Every language you work in professionally, with your level (CEFR, "native," "professional
   working proficiency," whatever your CV/LinkedIn use - no need to force it into one scale). An
   undeclared language is a hard deal-breaker if a posting requires it; a declared language at a
   lower level than a posting wants is flagged for your own judgment, not auto-rejected. See
   04-job-evaluation.md's Language Gate. -->
-- **CV language:** [YOUR_CV_LANGUAGE] <!-- English unless your market expects otherwise; /setup asks -->
+- **CV language:** English <!-- English unless your market expects otherwise; /setup asks -->
 
-- **Status:** [YOUR_EMPLOYMENT_STATUS]
-- **LinkedIn headline:** "[YOUR_LINKEDIN_HEADLINE]"
+- **Status:** Employed - Tech Lead (Acting Manager) at POP
+- **LinkedIn headline:** "Tech Lead / Engineering Manager - fintech and marketplace platforms"
 
 ### Work authorization
 <!-- One entry per country you apply in, always naming the country, entries separated by "; ".
@@ -38,62 +38,68 @@ This repo is a job application workspace. Claude acts as a career advisor and ap
 Otherwise give your permit and your answer to "Will you now or in the future require visa sponsorship?",
 for example "United Kingdom: Graduate visa until 2027-06, requires sponsorship". Read by the Eligibility
 Gate in 04-job-evaluation.md; /setup asks. -->
-- **Work authorization:** [YOUR_WORK_AUTHORIZATION]
+- **Work authorization:** Germany: Indian citizen, no right to work, requires sponsorship; Thailand: Indian citizen, no right to work, requires sponsorship; all other countries: Indian citizen, no right to work, requires sponsorship
 
 ### Education
 <!-- List your degrees, most recent first -->
-- **[DEGREE_LEVEL] in [FIELD]** ([YEAR_START]-[YEAR_END]) - [INSTITUTION]
-  - Thesis: "[THESIS_TITLE]"
-  - Topics: [KEY_TOPICS]
+- **Bachelor's in Computer Science** (2015-2019) - PESIT South Campus, Visvesvaraya Technological University, Bengaluru (GPA 7.50/10)
 
 ### Professional Experience
 <!-- List your roles, most recent first -->
-- **[JOB_TITLE]** ([START_DATE] - [END_DATE]) - **[COMPANY]** ([LOCATION])
-  - [KEY_RESPONSIBILITY_1]
-  - [KEY_RESPONSIBILITY_2]
-  - [KEY_ACHIEVEMENT]
+Full detail in `.claude/skills/job-application-assistant/01-candidate-profile.md`.
+- **Tech Lead (Acting Manager)** (Nov 2025 - present) - **POP** (Bengaluru) - marketplace; growth pod, offer engine, org-wide agentic AI RCA platform (10x lower LLM token cost); 5 direct reports
+- **Tech Lead** (Feb 2024 - Oct 2025) - **CARS24** (Bengaluru) - credit underwriting system 100 to 1,000+ applications/day; led 9 engineers; org-wide AAA on Kubernetes
+- **Senior Software Engineer** (Jan 2023 - Jan 2024) - **FinBox** (Bengaluru) - ClickHouse analytics (95% faster queries), credit policy monitoring, automated release pipelines
+- **Software Engineer** (Jun 2021 - Dec 2022) - **PayU Payments** (Remote, India) - reconciliation engine 1M+ txns/day, circuit breaker + dynamic routing at 500 TPS
+- **Senior Full-Stack Software Engineer** (May 2019 - Jun 2021) - **Accolite Digital for Morgan Stanley** (Mumbai) - exception handling and trade confirmation systems
 
 ### Technical Skills
-- **Primary:** [YOUR_PRIMARY_SKILLS]
-- **Secondary:** [YOUR_SECONDARY_SKILLS]
-- **Domain:** [YOUR_DOMAIN_EXPERTISE]
-- **Software:** [YOUR_TOOLS_AND_SOFTWARE]
+- **Primary:** Golang, Java/Spring Boot, microservices, Kafka, PostgreSQL, ClickHouse, Kubernetes, AWS
+- **Secondary:** Python, TypeScript, Angular, Elasticsearch, Redis, DynamoDB, Scylla, CI/CD
+- **Domain:** Fintech (payments, lending/credit, capital markets) 7+ years; marketplace / e-commerce 3+ years; agentic AI platforms; engineering management
+- **Software:** Claude Code, Codex, Graphify, GitHub Actions, Jenkins, Prometheus, Grafana, FusionAuth, Cerbos
 
 ### Certifications
 <!-- List relevant certifications with dates -->
-- **[CERTIFICATION_NAME]** - [HOURS]h - completed [DATE]
+- None listed
 
 ### Publications
 <!-- List peer-reviewed publications, if any -->
-- [AUTHOR_LIST] ([YEAR]). [TITLE]. [JOURNAL].
+- None
 
 ### Awards
 <!-- List relevant awards, hackathons, competitions -->
-- [AWARD_NAME] - [EVENT] ([YEAR])
+- None listed
 
 ### Behavioral Profile
 <!-- Your behavioral assessment results (PI, DISC, Myers-Briggs, or self-assessment) -->
-- **[TRAIT_1]** - [DESCRIPTION]
-- **[TRAIT_2]** - [DESCRIPTION]
-- **Strengths:** [YOUR_STRENGTHS]
-- **Growth areas:** [YOUR_GROWTH_AREAS]
-- **Thrives in:** [YOUR_IDEAL_ENVIRONMENT]
+- No formal assessment provided. Not yet profiled - ask the user or run `/setup --section behavioral` before relying on this.
+- **Strengths (from resume):** architecture and system design, ownership end to end, leading engineering teams, cost and performance optimisation
 
 ### What Excites You
 <!-- What motivates you professionally -->
-- [PASSION_1]
-- [PASSION_2]
+- Moving abroad (Germany and Thailand first)
+- Platform engineering, scalable backends, agentic AI tooling for engineering teams
+- Leading and growing engineering teams
 
 ### Target Sectors
 <!-- Industries and companies you're targeting -->
-- [SECTOR_1]: [EXAMPLE_COMPANIES]
-- [SECTOR_2]: [EXAMPLE_COMPANIES]
+- **Fintech (first priority)** - payments, lending/credit, banking infrastructure, capital markets
+- **Marketplace / e-commerce (second)**
+- **Everything else (third)** - product companies with strong engineering and visa sponsorship
+- **Countries, in order:** Germany and Thailand; then English-friendly Europe (Ireland, Netherlands, Nordics, UK, Switzerland, Portugal, Spain); then Canada, US and others
+- **Roles:** Tech Lead, Senior Software Engineer/Developer, Engineering Manager (7+ years)
+- **Stack focus:** Go and Java backend / platform engineering. Avoid DevOps/SRE/infrastructure-only and frontend roles.
+- **Experience:** 4 years hybrid/remote work, 2 years managing remote teams
 
 ### Deal-breakers
 <!-- Hard constraints on job search. Language requirements are handled separately and
 automatically from your Languages table above - don't duplicate them here. -->
-- [DEALBREAKER_1]
-- [DEALBREAKER_2]
+- Employer explicitly refuses visa sponsorship or requires existing work authorization / citizenship
+- Salary: target floor EUR 120k (stretch EUR 140k) in Europe, THB 3M in Thailand - **soft**: postings without a listed salary are still pursued; a listed band clearly below the floor is flagged
+- Requires German, Thai or any language other than English as a job condition
+- **Any role located in India (including remote-from-India or India-hybrid): never search, score or apply.** The goal is to move out of India.
+- Not deal-breakers: relocation, onsite-only roles, any country outside India
 
 ## Repo Structure
 - `cv/` - LaTeX CV variants (moderncv template, banking style)
@@ -126,7 +132,7 @@ After creating or updating a CV or cover letter, re-read the generated file and 
 - [ ] Nice-to-have requirements are highlighted where there is a match
 
 ### Consistency
-- [ ] CV follows the standard 2-page moderncv/banking format
+- [ ] CV follows the 1-page moderncv/banking format (candidate override)
 - [ ] Cover letter uses cover.cls template and established structure
 - [ ] Tone is consistent across CV and cover letter
 - [ ] No contradictions between CV and cover letter content
@@ -143,7 +149,7 @@ After creating or updating a CV or cover letter, re-read the generated file and 
 ### Compiled PDF verification (MANDATORY - never skip)
 Both documents MUST be compiled and visually inspected via the Read tool on the PDF output. "Looks fine in the .tex" is not acceptable - LaTeX page-break decisions are unpredictable. Iterate until these all pass:
 - [ ] CV compiled with **lualatex** (pdflatex often fails on modern MiKTeX with fontawesome5 font-expansion errors). Cover letter compiled with **xelatex** (cover.cls requires fontspec). If a custom template is active (registered via `/add-template`), compile with its declared command instead — see the `ACTIVE-TEMPLATE` block in `05-cv-templates.md`/`06-cover-letter-templates.md`.
-- [ ] **CV is exactly 2 pages** - not 1, not 3
+- [ ] **CV is exactly 1 page** - not 2 (candidate override)
 - [ ] **No orphaned `\cventry` titles** - a job/education title must never sit at the bottom of a page with its bullets spilling to the next page. Use `\needspace{5\baselineskip}` before each `\cventry` to prevent this, and `\enlargethispage{2-3\baselineskip}` to rescue a trailing section that just barely spills
 - [ ] **Cover letter is exactly 1 page** - signature block must fit with the body, never overflow
 - [ ] **Cover letter bullet font matches body font** - `\lettercontent{}` must not wrap `\begin{itemize}...\end{itemize}` (the command's trailing `\\` errors on `\end{itemize}`, and moving itemize outside loses the Raleway font). Standard pattern: close `\lettercontent{}`, then wrap the list in `{\raggedright\fontspec[Path = OpenFonts/fonts/raleway/, BoldFont = Raleway-Bold]{Raleway-Medium}\fontsize{11pt}{13pt}\selectfont \begin{itemize}...\end{itemize}\par}`
