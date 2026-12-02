@@ -111,3 +111,66 @@ When the user asks for interview practice:
 5. End with a tough question or curveball
 6. After each answer, give brief feedback: what worked, what to sharpen
 7. Suggest which STAR example would work best for each question
+
+## STAR Candidates (Complete Manually)
+
+<!-- Stubs from the resume (2026-11-29). Facts below come straight from documents/cv/; the Situation/Task/Action/Result lines are for the candidate to fill in - do not invent details. -->
+
+### Credit Underwriting System scaled from 100 to 1,000+ applications/day
+**Source:** CV - CARS24, Tech Lead
+**What happened:** Architected and built the Credit Underwriting System for the Loan Origination Platform and led a 9-member team through a 10x volume increase.
+**Why it matters:** system design at scale, ownership, leading a team through growth, reliability.
+**S/T/A/R stub:**
+- Situation:
+- Task:
+- Action:
+- Result: 100 to 1,000+ applications/day
+
+### Org-wide agentic AI platform for first-level root cause analysis
+**Source:** CV - POP, Tech Lead (Acting Manager)
+**What happened:** Built an agentic platform for automated first-level RCA, monitoring and alerting, cutting LLM token cost 10x with weighted graphs and Graphify for cross-repo context.
+**Why it matters:** innovation, cost optimisation, cross-team impact, AI strategy.
+**S/T/A/R stub:**
+- Situation:
+- Task:
+- Action:
+- Result: 10x lower LLM token cost
+
+### Marketplace offer engine
+**Source:** User statement - POP
+**What happened:** Built the offer engine for POP's marketplace (details to be supplied by the candidate).
+**Why it matters:** marketplace / e-commerce domain evidence, product impact, growth engineering.
+**S/T/A/R stub:**
+- Situation:
+- Task:
+- Action:
+- Result:
+
+### Reconciliation engine and bank routing at PayU
+**Source:** CV - PayU Payments, Software Engineer
+**What happened:** Built a reconciliation engine from scratch (1M+ transactions/day) and a circuit breaker + dynamic routing system across 5+ banks at 500 TPS.
+**Why it matters:** payments depth, resilience, high-throughput design, ownership from zero.
+**S/T/A/R stub:**
+- Situation:
+- Task:
+- Action:
+- Result: 1M+ daily transactions; 90% lower downtime impact
+
+### Org-wide AAA system (FusionAuth + Cerbos on Kubernetes)
+**Source:** CV - CARS24, Tech Lead
+**What happened:** Designed and deployed secure authentication, authorization and accounting for the whole organisation.
+**Why it matters:** security, platform thinking, influencing without authority across teams.
+**S/T/A/R stub:**
+- Situation:
+- Task:
+- Action:
+- Result:
+
+### Building and managing the team (hiring, performance reviews)
+**Source:** User statement - POP (5 direct reports) and CARS24 (9-member team)
+**Why it matters:** engineering-manager interviews: hiring bar, feedback, performance management, conflict, growing engineers.
+**S/T/A/R stub:**
+- Situation:
+- Task:
+- Action:
+- Result:

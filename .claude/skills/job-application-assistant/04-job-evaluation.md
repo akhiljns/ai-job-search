@@ -30,6 +30,34 @@ If the candidate's permit also constrains *hours* or *start date* (a student vis
 
 A role that fails this gate is not scored and not drafted. Everything below applies only to roles that pass it.
 
+## Candidate-specific rules (Akhil Chouhan) — override the generic gates
+
+The candidate is an Indian citizen with **no right to work outside India** and needs **employer visa sponsorship**. These rules replace the generic Eligibility Gate verdicts wherever they conflict.
+
+**Sponsorship classification (read the posting's work-rights wording verbatim):**
+
+| Posting wording | Verdict |
+|---|---|
+| "No sponsorship", "we do not sponsor visas", "must have the right to work in X without sponsorship", "must be a citizen / PR / authorized to work" | **FAIL — hard stop.** Quote the wording. |
+| Security clearance, or EU/EEA/US-citizen-only | **FAIL** |
+| "Visa sponsorship available", "relocation support / assistance", "we sponsor", "Blue Card", "international applicants welcome", "global hiring with EOR" | **PASS** (note it as a positive) |
+| Silent on sponsorship | **PROCEED, mark `sponsorship: unverified`.** Check the company careers/FAQ page once; do not drop the role. Large Germany/Netherlands/Ireland/UK tech and fintech employers commonly sponsor skilled-worker visas. |
+
+**Country notes (verify current rules before relying on them):** Germany — EU Blue Card / skilled-worker route (IT roles qualify at a lower salary threshold; a university degree is required, and the candidate holds a BE in CS). Thailand — employer-sponsored work permit plus Non-B visa. Ireland — Critical Skills Employment Permit. Netherlands — highly skilled migrant (recognised sponsor required). UK — Skilled Worker visa (requires a licensed sponsor). Canada — usually needs a job offer/LMIA or Express Entry. US — H-1B is a lottery with low odds, so flag US roles `⚠ H-1B lottery`; O-1/L-1 are unrealistic without a transfer.
+
+**India exclusion (hard rule):** the candidate wants to leave India. A role located in India (Bengaluru, Mumbai, Hyderabad and so on, or a "remote within India" role) is an automatic **FAIL**: do not score or draft it. A role at a company headquartered or hiring in India but physically located abroad is fine. A global-remote role that hires through an employer-of-record outside India is fine only if the candidate can legally work from the stated country.
+
+**Work mode:** relocation is welcome (never a FAIL). Remote roles pass **only** if the employer provides visa support or hires through an employer-of-record into a country the candidate can legally work in; a remote role that requires an existing right to work fails.
+
+**Salary (soft, never a hard filter):** target floor EUR 120,000/year, stretch to EUR 140,000 for companies with budget; Thailand floor THB 3,000,000/year. A posting with **no salary listed is NOT excluded**: score it normally and mark `salary: unknown`. A listed range whose top is clearly under the floor is flagged `⚠ below floor` for the user's decision; only drop it if the whole band is far below (e.g. under 70% of the floor). Run the salary benchmark below when the data file exists. For other countries convert the EUR floor to local purchasing power rather than applying it literally.
+
+**Priority tiers (use as a tie-break and ranking boost, not as a gate):**
+- Domain: (1) fintech — payments, lending/credit, capital markets, banking infrastructure; (2) marketplace / e-commerce; (3) everything else.
+- Country: (1) Germany and Thailand; (2) English-speaking-friendly Europe — Ireland, Netherlands, Nordics, UK, Switzerland, Portugal, Spain; (3) Canada, US, and others (UAE, Singapore, Australia).
+- Role types: Tech Lead, Senior Software Engineer/Developer, Staff Engineer, Engineering Manager (7+ years experience asks are a match; the candidate has about 7.5).
+
+**Language Gate note:** the candidate declares English only. German-required or Thai-required postings fail. A posting that says "German is a plus / nice to have" passes.
+
 ## Language Gate — run before scoring
 
 This gate checks a posting's language requirements against what the candidate actually speaks. It is not one of the five Scoring Dimensions below - it runs before them, structured the same way as the Eligibility Gate above: read the posting, classify against profile data, and treat a hard mismatch as FAIL before scoring. Its verdict is tracked downstream: `/rank` records the result as `language_gate` (PASS/FAIL/FLAG) with a supporting `language_note`, persists both into `seen_jobs.json`, and treats a FAIL as a shortlist veto; `/scrape` surfaces the flag in its results table and carries a language-override rule for postings whose ad language differs from the role's working language. `/apply`'s language detection (Step 1, which extracts a posting's required language generically) feeds this same check.
@@ -60,9 +88,9 @@ How well do the required/preferred skills align with the candidate's capabilitie
 | 40-59 | Partial match, significant upskilling needed |
 | 0-39 | Fundamental mismatch |
 
-**Strong match areas:** [YOUR_PRIMARY_SKILLS]
-**Moderate match areas:** [YOUR_SECONDARY_SKILLS]
-**Weak match areas:** [SKILLS_YOU_LACK]
+**Strong match areas:** Golang, Java/Spring Boot, microservices and distributed systems, Kafka, PostgreSQL, ClickHouse, Elasticsearch, Kubernetes, AWS, CI/CD (GitHub Actions), system design and architecture, payments/reconciliation, credit underwriting and loan origination, agentic AI platform engineering (Claude Code, LLM cost optimisation)
+**Moderate match areas:** Python, TypeScript, Angular, Redis/DynamoDB/Scylla, Prometheus/Grafana, FusionAuth/Cerbos/OAuth2, ML/data science (applied, not research)
+**Weak match areas:** DevOps/SRE/infrastructure-only roles (the candidate wants Go/Java backend and platform engineering, not DevOps), Frontend-heavy work (React/Vue depth), mobile, C/C++, .NET/PHP/Ruby stacks, German or other non-English languages, regulated-banking domain certifications
 
 ### 2. Experience Match (0-100)
 Does work history align with what they're looking for? Match on the function and nature of the work performed, not the literal job title - a "Data Consultant" and a "Data Scientist" role can be functionally identical.
@@ -74,9 +102,9 @@ Does work history align with what they're looking for? Match on the function and
 | 40-59 | Adjacent experience, would need to make the case |
 | 0-39 | Unrelated experience |
 
-**Strong:** [YOUR_DIRECT_EXPERIENCE_DOMAINS]
-**Moderate:** [YOUR_ADJACENT_EXPERIENCE]
-**Entry-level:** [ROLES_WITH_LIMITED_EXPERIENCE]
+**Strong:** Fintech (payments, lending/credit, capital markets) about 7+ years; team leadership (tech lead of a 9-member team, acting manager with 5 direct reports, hiring and performance reviews); backend platform architecture
+**Moderate:** Marketplace / e-commerce (about 3+ years: CARS24, POP offer engine); agentic AI tooling; data infrastructure
+**Entry-level:** Senior/Director-level people management (multi-team org ownership), staff+ IC roles with company-wide scope outside the candidate's current employers
 
 ### 3. Behavioral/Culture Fit (0-100)
 Does the role and company culture match the behavioral profile?
@@ -91,9 +119,10 @@ Does the role and company culture match the behavioral profile?
 **Red flags to research:** Department disorganization, work dominated by maintenance over development, poor chemistry with leadership, culture mismatches. Check reviews, media coverage, LinkedIn connections, and network contacts for insider perspective.
 
 ### 4. Location & Logistics (Pass/Fail + Notes)
-- Within commute range: PASS
-- Remote with occasional office: PASS
-- Requires relocation: FAIL (deal-breaker)
+- Requires relocation: PASS (the candidate wants to leave India; see Candidate-specific rules above)
+- Onsite-only anywhere: PASS
+- Remote: PASS only with visa support or an employer-of-record into an eligible country
+- Posting excludes sponsorship / requires existing work authorization: FAIL
 - Frequent international travel: FLAG (discuss with user)
 
 ### 5. Career Alignment & Motivation (0-100)
@@ -107,19 +136,20 @@ Does this role advance career goals and contain tasks that energize?
 | 0-39 | Dead end or backwards step |
 
 **Career goals:**
-- [YOUR_CAREER_GOAL_1]
-- [YOUR_CAREER_GOAL_2]
-- [YOUR_CAREER_GOAL_3]
+- Move out of India into a Germany- or Thailand-based role first, then English-friendly Europe, then Canada/US and elsewhere
+- Move into or stay at Tech Lead / Engineering Manager level, with scope over architecture and a team
+- Stay in fintech (preferred), with marketplace / e-commerce as the second domain
+- Work on platform and agentic-AI-enabled engineering
 
 **Motivation filter:** Evaluate not just whether you *can* do the tasks, but whether the tasks will *energize* you. Consider:
-- Tasks that energize: [YOUR_ENERGIZING_TASKS]
-- Tasks that drain: [YOUR_DRAINING_TASKS]
+- Tasks that energize: architecting scalable backend and platform systems, leading and growing a team, agentic AI tooling that cuts engineering toil (to be refined by the user)
+- Tasks that drain: (to be filled in by the user)
 - Non-task factors: leadership style, department culture, company values, degree of autonomy
 
 **Life situation alignment:** Consider personal constraints:
-- **Security**: [YOUR_FINANCIAL_SITUATION_CONTEXT]
-- **Flexibility**: [YOUR_SCHEDULE_CONSTRAINTS]
-- **Professional development**: [YOUR_GROWTH_PRIORITIES]
+- **Security**: international relocation depends on employer visa sponsorship; prefer employers with an established visa/relocation process; salary floor EUR 120k (stretch 140k) / THB 3M, soft
+- **Flexibility**: relocating from Bengaluru, India; no family or commute constraints recorded
+- **Professional development**: engineering management, system design at scale, agentic AI
 
 ### 6. Salary Benchmark (Optional)
 

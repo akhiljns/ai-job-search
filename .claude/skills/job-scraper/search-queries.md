@@ -12,112 +12,124 @@ The `site:` query templates in this file are the **WebSearch fallback** — for 
 
 ## Search Sites
 
-Primary (your market's job boards - scaffold one with `/add-portal`):
-- **[YOUR_JOB_BOARD]** - your market's largest general job board
-- **linkedin.com/jobs** - LinkedIn job listings (filter: [YOUR_COUNTRY] / [YOUR_CITY]); also covered by the community `linkedin-search` CLI once installed
-- **[YOUR_INDUSTRY_JOB_BOARD]** - a niche/industry board for your field (optional)
-- **[YOUR_ADDITIONAL_JOB_BOARD]** - another major board for your market (optional)
+Primary (global and market boards; scaffold more with `/add-portal`):
+- **linkedin.com/jobs** - global; use the Visa sponsorship / relocation filters where available; also covered by the community `linkedin-search` CLI once installed
+- **Germany:** StepStone.de, Xing, Indeed.de, Arbeitnow (visa-sponsorship friendly), Join.com, Berlin Startup Jobs, Honeypot/Talent.io-style marketplaces
+- **Thailand:** JobsDB Thailand, LinkedIn Thailand, JobThai
+- **Relocation/visa-focused boards:** Relocate.me, Landing.jobs, Otta/Welcome to the Jungle, Wellfound, Remote-friendly boards that state visa support
+- **Europe:** Irish/Dutch/Nordic boards via LinkedIn (IrishJobs, Nationale Vacaturebank, Jobindex, Finn.no) only for English-language postings
 
-Secondary (company career pages via Google):
-- Direct Google searches with `site:` filters for known target companies
+Secondary: Google `site:` searches against target-company career pages (fintech and marketplace employers first).
 
 ## Query Categories
 
-Queries are grouped by priority. Write **each category in every language from your Languages table** (see Language scope above). Combine each query with your location terms (e.g. your city, region, or metro area) where the site supports it.
+Languages: English only (see CLAUDE.md). Skip any posting that requires German/Thai as a job condition (Language Gate).
 
-Each priority has two kinds of block. **Plain terms** blocks are what the portal CLIs consume: one term per line, one CLI call per term, no `OR`, no `site:` prefix, and no location (the CLI's location flag, or the city in `--query` where that portal's SKILL.md says so, carries it). Quote a multi-word phrase only if the portal's `Query syntax:` line says quoting is honoured. **WebSearch-only** blocks are Google syntax (`site:`, quotes, `OR`) for the fallback path and are never passed to a CLI.
+Each priority has **Plain terms** (one per line; portal CLIs, no location, no `OR`) and **WebSearch-only** blocks (Google syntax). Always combine role terms with the country tier being searched; run tier 1 countries first, then tier 2, then tier 3 (see `04-job-evaluation.md`, Candidate-specific rules).
 
-**Organize by function, not job title.** The same underlying work carries different titles across companies and markets (a "Data Scientist" role at one employer may be posted as "Insights Analyst" or "Data Consultant" at another). Name each priority category after the function it covers, and list several plausible job titles as query variants within that category rather than betting an entire priority tier on one exact title string.
+Sponsorship matters on every query: prefer postings that say "visa sponsorship", "relocation", "Blue Card" or "international candidates welcome"; keep silent postings but mark `sponsorship: unverified`; drop postings that say "no sponsorship" / "must have right to work".
 
-### Priority 1: [YOUR_PRIMARY_ROLE_TYPE]
-
-These match your strongest and most desired career direction.
+### Priority 1: Fintech - Tech Lead / Senior Engineer / Engineering Manager
 
 #### Plain terms (portal CLIs)
 
 ```
-[YOUR_PRIMARY_JOB_TITLE_1]
-[YOUR_PRIMARY_JOB_TITLE_2]
-[YOUR_KEY_SKILL]
+Tech Lead fintech
+Engineering Manager fintech
+Senior Backend Engineer payments
+Senior Software Engineer Golang
+Staff Engineer payments
+Tech Lead lending
+Engineering Manager payments
+Senior Software Engineer Java fintech
+Lead Backend Engineer banking
 ```
 
 #### WebSearch-only (`site:` fallback)
 
 ```
-site:[YOUR_JOB_BOARD] "[YOUR_PRIMARY_JOB_TITLE_1]" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_PRIMARY_JOB_TITLE_2]" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_KEY_SKILL]" [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_PRIMARY_JOB_TITLE_1]" [YOUR_COUNTRY]
+site:linkedin.com/jobs "Engineering Manager" fintech Germany visa sponsorship
+site:linkedin.com/jobs "Tech Lead" payments Germany relocation
+site:linkedin.com/jobs "Senior Software Engineer" fintech Thailand
+site:linkedin.com/jobs "Engineering Manager" fintech Bangkok
+site:linkedin.com/jobs "Tech Lead" fintech Ireland OR Netherlands OR "United Kingdom" visa sponsorship
+"Blue Card" "Senior Backend Engineer" payments OR lending OR banking
+"visa sponsorship" "Engineering Manager" fintech Europe
 ```
 
-### Priority 2: [YOUR_DOMAIN_EXPERTISE]
-
-These match your domain expertise.
+### Priority 2: Marketplace / e-commerce
 
 #### Plain terms (portal CLIs)
 
 ```
-[YOUR_DOMAIN_KEYWORD_1]
-[YOUR_DOMAIN_KEYWORD_2]
+Engineering Manager marketplace
+Tech Lead e-commerce
+Senior Backend Engineer marketplace
+Senior Software Engineer e-commerce platform
+Engineering Manager growth platform
 ```
 
 #### WebSearch-only (`site:` fallback)
 
 ```
-site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] OR [YOUR_REGION]
-site:[YOUR_JOB_BOARD] [YOUR_DOMAIN_KEYWORD_2] [YOUR_COUNTRY]
-site:linkedin.com/jobs [YOUR_DOMAIN_KEYWORD_1] [YOUR_CITY] [YOUR_COUNTRY]
+site:linkedin.com/jobs "Engineering Manager" marketplace Germany visa sponsorship
+site:linkedin.com/jobs "Tech Lead" e-commerce Germany OR Netherlands OR Ireland relocation
+site:linkedin.com/jobs "Senior Software Engineer" marketplace Thailand OR Bangkok
 ```
 
-### Priority 3: [YOUR_ADJACENT_ROLE_TYPE]
-
-Adjacent roles you could pivot into.
+### Priority 3: Any industry (strong engineering product companies with sponsorship)
 
 #### Plain terms (portal CLIs)
 
 ```
-[YOUR_ADJACENT_TITLE_1]
-[YOUR_ADJACENT_TITLE_2]
+Engineering Manager
+Tech Lead
+Senior Software Engineer Golang
+Senior Backend Engineer
+Staff Software Engineer
+Platform Engineer lead
 ```
 
 #### WebSearch-only (`site:` fallback)
 
 ```
-site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_1]" [YOUR_KEY_SKILL] [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "[YOUR_ADJACENT_TITLE_2]" [YOUR_KEY_SKILL] [YOUR_CITY]
+"visa sponsorship" "relocation" "Senior Software Engineer" Golang Germany
+"visa sponsorship" "Engineering Manager" Germany OR Netherlands OR Ireland OR Sweden
+site:linkedin.com/jobs "Tech Lead" "visa sponsorship" Canada
+site:linkedin.com/jobs "Engineering Manager" "visa sponsorship" "United States"
 ```
 
-### Priority 4: Broader Technical / Consulting
-
-Wider net for general technical roles.
+### Priority 4: Agentic AI / platform engineering (adjacent)
 
 #### Plain terms (portal CLIs)
 
 ```
-[YOUR_KEY_SKILL] developer
-technical consultant
+AI platform engineer lead
+Agentic AI engineer
+Developer productivity engineering manager
+Platform Engineering Manager
 ```
 
 #### WebSearch-only (`site:` fallback)
 
 ```
-site:[YOUR_JOB_BOARD] [YOUR_KEY_SKILL] developer [YOUR_CITY]
-site:linkedin.com/jobs "[YOUR_KEY_SKILL] developer" [YOUR_CITY]
-site:[YOUR_JOB_BOARD] "technical consultant" [YOUR_DOMAIN] [YOUR_CITY]
+site:linkedin.com/jobs "Platform Engineering" "Engineering Manager" Germany visa sponsorship
+site:linkedin.com/jobs "AI" "Tech Lead" Germany OR Thailand relocation
 ```
 
 ## Location Filter
 
-When evaluating results, verify the job location is within reasonable commute distance from your home. Define acceptable areas:
-- [YOUR_CITY] and surrounding areas
-- [ACCEPTABLE_AREA_1]
-- [ACCEPTABLE_AREA_2]
-- [BORDERLINE_AREA] (borderline - ~X min by transit)
-- [TOO_FAR_AREA] (too far)
+**Never search for or list roles located in India** (no India, Bengaluru, Bangalore, Mumbai, Hyderabad, Pune, Delhi/NCR, Chennai, Gurgaon, Noida or "remote - India" locations). Drop any result whose location is in India before presenting it.
+
+Relocation is wanted, so no commute limit applies. Search order and acceptance:
+1. **Tier 1:** Germany (Berlin, Munich, Hamburg, Frankfurt, Cologne, remote-DE with visa support) and Thailand (Bangkok, remote-TH with visa support)
+2. **Tier 2:** Ireland, Netherlands, Sweden, Denmark, Finland, Norway, Switzerland, UK, Portugal, Spain, Estonia (English-working-language postings only)
+3. **Tier 3:** Canada, United States (flag H-1B lottery), UAE, Singapore, Australia, others
+Reject postings that require existing citizenship, permanent residency or work authorization. Remote roles pass only with visa support or an employer-of-record.
 
 ## Language Filter
 
-Your working languages and levels are in CLAUDE.md's Languages table. When filtering scraped results, apply `04-job-evaluation.md`'s Language Gate: a posting requiring a language you haven't declared at all is excluded; a posting requiring a higher level than you declared in a language you do work in is not excluded, flag it clearly instead (see `job-scraper/SKILL.md`'s Step 3 "Quick Fit Assessment" for how the flag surfaces in `/scrape` output). Postings simply *written* in a language you don't work in, that don't require it on the job, are fine.
+Your working language is English only (CLAUDE.md Languages table). Apply `04-job-evaluation.md`'s Language Gate: a posting requiring German, Thai or any other undeclared language as a job condition is excluded; a posting merely written in another language but not requiring it is fine, and "German is a plus" passes.
 
 ## Date Filter
 

@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper,sans]{moderncv}
+
+% ---- style ----
+\moderncvstyle{classic}
+\moderncvcolor{blue}
+\usepackage[scale=0.86,top=1.2cm,bottom=1.2cm]{geometry}
+% 3.5cm keeps "Mon YYYY -- Mon YYYY" on one line; narrower wraps the dates and splits them in the ATS text layer
+\setlength{\hintscolumnwidth}{3.5cm}
+\setlength{\footskip}{0pt}
+\nopagenumbers{}
+
+% tighter lists / spacing
+\usepackage[default]{lato}
+\usepackage[T1]{fontenc}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,parsep=0pt,topsep=2pt}
+\renewcommand{\listitemsymbol}{\textbullet}
+
+% ---- personal data ----
+\name{[FIRST_NAME]}{[LAST_NAME]}
+\title{[HEADLINE_TAILORED_TO_ROLE]}
+\address{[CITY, COUNTRY]}{}
+\phone[mobile]{[YOUR_PHONE]}
+\email{[YOUR_EMAIL]}
+\social[linkedin]{[YOUR_LINKEDIN_HANDLE]}
+\social[github]{[YOUR_GITHUB_HANDLE]}
+
+\begin{document}
+\makecvtitle
+\vspace{-1.2em}
+
+\vspace{0.3em}
+\section{Experience}
+\cventry{[Mon YYYY] - [Present]}{[Job Title]}{[Company]}{[City]}{}{%
+\begin{itemize}
+\item [Achievement or responsibility 1]
+\item [Achievement or responsibility 2]
+\end{itemize}}
+\cventry{[Mon YYYY] - [Mon YYYY]}{[Job Title]}{[Company]}{[City]}{}{%
+\begin{itemize}
+\item [Achievement or responsibility 1]
+\item [Achievement or responsibility 2]
+\item [Achievement or responsibility 3]
+\end{itemize}}
+
+\section{Projects}
+\cvitem{[Project label]}{\textbf{[Project name]} (\href{[PROJECT_URL]}{[project-url]}) -- [one-line description].}
+
+\section{Skills}
+\cvitem{Proficient}{[SKILLS]}
+\cvitem{Experienced}{[SKILLS]}
+\cvitem{Frameworks}{[FRAMEWORKS]}
+\cvitem{Tools}{[TOOLS]}
+\cvitem{Databases}{[DATABASES]}
+
+\section{Education}
+\cventry{[YYYY] - [YYYY]}{[Degree]}{[Institution]}{[City]}{[GPA or note]}{}
+
+\end{document}

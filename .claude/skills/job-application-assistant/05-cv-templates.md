@@ -4,6 +4,20 @@ framework_version: 1.4.10
 
 # CV Templates and Tailoring Guide
 
+<!-- BEGIN ACTIVE-TEMPLATE (managed by /add-template - do not edit by hand) -->
+> **Active template override: `akhil-moderncv`**
+>
+> A custom template is active. Where this block conflicts with the stock guidance below, this block wins. Structural advice below (tailoring, page-budget, cutting rules) still applies.
+>
+> - **Template skeleton:** `templates/cv/akhil-moderncv/template.tex` — use this as the structural reference instead of the stock template
+> - **Manifest:** `templates/cv/akhil-moderncv/TEMPLATE.md` — read this for style rules and known pitfalls before drafting
+> - **Source extension:** `.tex`
+> - **Compile command:** `cd cv && rm -f main_<company>_<role>.pdf && mkdir -p build && lualatex -interaction=nonstopmode -output-directory=build main_<company>_<role>.tex && mv build/main_<company>_<role>.pdf ./` (not the command named in the stock guidance below — `/apply`'s compile step must use this instead). Run it from the repo root. The log is in `build/`, and `/apply`'s Step 5e cleanup must delete that `build/` folder too
+> - **Fonts:** Lato (distribution font via the `lato` package)
+> - **Page limit:** exactly 1 page
+> - **Output file:** `cv/main_<company>_<role>.tex` / `cover_letters/cover_<company>_<role>.tex`; copy no extra files, the template needs only standard TeX Live packages
+<!-- END ACTIVE-TEMPLATE -->
+
 <!-- SETUP: Profile statements and section ordering are personalized by running /setup -->
 
 ## Template: LaTeX moderncv (Banking Style)
@@ -20,7 +34,7 @@ All CVs use the moderncv LaTeX package with the "banking" style and "blue" color
 cd cv && lualatex -interaction=nonstopmode main_<company>_<role>.tex
 ```
 
-Expected output: `Output written on main_<company>_<role>.pdf (2 pages, ...)`. Any page count other than 2 is a failure that must be fixed before presenting to the user.
+Expected output: `Output written on main_<company>_<role>.pdf (1 page, ...)`. Any page count other than 1 is a failure that must be fixed before presenting to the user.
 
 ### Missing LaTeX packages
 
@@ -321,20 +335,22 @@ Two independent causes, both easy to avoid:
 
 **Cause 1 is mechanical in step 5d**: `python3 tools/verify_pdf.py cv/main_<company>_<role>.pdf --ascii-dates` scans the raw text layer for a year joined to a Unicode dash and exits 1 naming each hit with its code point (`U+2013 in 'Role Title 2016–2024'`). It deliberately reads the raw layer: the fold that lets `--contains "2016-2024"` match what the template renders maps that same en-dash back to `-`, so `--contains` can never see this. A year on either side of the dash is enough, so `Mar 2016 – Jul 2016` and `2016 – Present` are caught too; a numeric range with no year (`EUR 600k–1M`) is left alone. **Cause 2 stays a read-through check**: after extracting the text layer, confirm every experience entry shows a start *and* an end. Because both failures are silent and invisible in the PDF, the candidate otherwise discovers them only while filling in the application form.
 
-## Page Budget - Hard 2-Page Limit
+## Page Budget - Hard 1-Page Limit (candidate override)
 
-The CV **must** fit on exactly 2 pages when compiled. Use these content limits as a guide:
+The candidate chose a **1-page CV** (about 7.5 years, 5 roles). The CV **must** fit on exactly 1 page when compiled. The table below is the 1-page budget; the cutting rules in the next section apply unchanged. If a specific posting or market clearly expects 2 pages, ask the user before exceeding 1.
+
+Use these content limits as a guide:
 
 | Section | Max budget |
 |---------|-----------|
-| Profile statement | 3-4 lines |
-| Skills | 5 items, each 1-2 lines |
-| Most recent role | 4-5 bullets |
-| Previous role | 2-3 bullets |
-| Older roles | 2 bullets (1 line each) |
-| Education | 2-3 entries |
-| Publications | 2-3 entries |
-| Awards | 3 entries, single line each |
+| Profile statement | 2-3 lines |
+| Skills | 4-5 compact lines |
+| Most recent two roles (POP, CARS24) | 3 bullets each |
+| FinBox, PayU | 2 bullets each |
+| Accolite / Morgan Stanley | 1 bullet |
+| Education | 1 entry |
+| Projects | 1 line, only if relevant to the posting |
+| Publications / Awards | none |
 | References | "Available upon request." (single line) |
 
 **If in doubt, cut rather than squeeze.** Reducing `\vspace` or geometry scale to force-fit content makes the CV look cramped.
