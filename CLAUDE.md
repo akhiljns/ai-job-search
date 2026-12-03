@@ -88,7 +88,7 @@ Full detail in `.claude/skills/job-application-assistant/01-candidate-profile.md
 - **Marketplace / e-commerce (second)**
 - **Everything else (third)** - product companies with strong engineering and visa sponsorship
 - **Countries, in order:** Germany and Thailand; then English-friendly Europe (Ireland, Netherlands, Nordics, UK, Switzerland, Portugal, Spain); then Canada, US and others
-- **Roles:** Tech Lead, Senior Software Engineer/Developer, Engineering Manager (7+ years)
+- **Roles:** Tech Lead, Senior Software Engineer/Developer, Staff Engineer, Engineering Manager (7+ years). **Not Head of / Director / VP / Principal roles** (only about 7.5 years of experience): never list or score them.
 - **Stack focus:** Go and Java backend / platform engineering. Avoid DevOps/SRE/infrastructure-only and frontend roles.
 - **Experience:** 4 years hybrid/remote work, 2 years managing remote teams
 
